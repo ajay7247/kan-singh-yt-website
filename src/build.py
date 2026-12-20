@@ -424,7 +424,7 @@ class Site:
         if self._brands is None:
             self._brands = []
             for name, slug, pat in BRANDS:
-                vids = [v for v in self.videos if re.search(pat, v["product"].lower())]
+                vids = [v for v in self.videos if re.search(r"\b(?:" + pat + ")", v["product"].lower())]
                 if len(vids) >= 2:
                     self._brands.append((name, slug, vids))
         return self._brands
