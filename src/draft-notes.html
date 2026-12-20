@@ -1,0 +1,63 @@
+<div class="notes">
+<header class="page-head"><h1>Draft notes</h1><p class="lead">What this draft does, how it compares with leading review sites, and what is left before launch. This page exists only in the preview.</p></header>
+
+<h2>What is in the draft</h2>
+<ul>
+<li><b>{{N}} review pages</b>, one per product video on the channel. Seven off-topic videos (farming, a science experiment, a channel update, an AI tutorial) are left out.</li>
+<li><b>11 category pages</b>, <b>brand hubs</b> for brands with several videos (Cetaphil, OnePlus, Mintop and Minokem, Marshall, Echo Dot and more), a <b>comparisons</b> page and a <b>buying guides</b> page.</li>
+<li><b>Video on every review page.</b> On the live site the video plays on the page with a tap, on phone and desktop. It loads YouTube only after the tap (a lightweight “facade”), which keeps pages fast, and uses YouTube's privacy-enhanced player.</li>
+<li><b>Real YouTube thumbnails</b> with a play button on every video card, the channel icon in the header and footer, and six Shorts on the home page.</li>
+<li><b>Site search</b> with thumbnails in the header of every page, filter buttons on the home page and the all reviews page, and a filter box on each category page.</li>
+<li><b>Nothing invented.</b> Each page only says what the video title says. Verdicts, scores, pros and cons, specs and buy buttons are marked as draft slots for the creator.</li>
+</ul>
+
+<h2>Benchmark: what leading review sites do</h2>
+<p>Compared with the layouts of widely used review sites. The right column is how this draft uses each pattern.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Site</th><th>What it does well</th><th>In this draft</th></tr></thead>
+<tbody>
+<tr><td>Wirecutter</td><td>A clear top pick per need, “who this is for”, how it was tested, long-term updates</td><td>Verdict box and “who it is for” slots; buying guides planned; long-term videos labelled</td></tr>
+<tr><td>RTINGS</td><td>Scores per use case, same test method for every product, side-by-side compare</td><td>Score slot out of 5; “How we review” page slot; comparisons page</td></tr>
+<tr><td>GSMArena, 91mobiles</td><td>Full specs table, price in India, versus pages</td><td>Specs table slot; price said in the video; A vs B pages</td></tr>
+<tr><td>Smartprix, Gadgets 360</td><td>Price buttons for several shops, Hindi-friendly titles, video reviews embedded</td><td>“Check price” slot (Amazon links already in the video descriptions); video at the top of every review</td></tr>
+<tr><td>All of them</td><td>Author bio, affiliate disclosure, breadcrumbs, related reviews, structured data</td><td>About and disclosure slots, breadcrumbs, related reviews, structured data on every page</td></tr>
+</tbody></table></div>
+
+<h2>SEO setup in the code</h2>
+<ul>
+<li>Unique title and meta description on every page, written from the product and what the video covers.</li>
+<li>One H1 per page, then H2 sections; clean addresses such as <code>/reviews/fogg-marco-vs-fogg-royal/</code> and <code>/category/fragrance/</code>.</li>
+<li>Structured data: VideoObject on every review (so Google can show the video with a thumbnail in results), BreadcrumbList, CollectionPage lists, WebSite and Organization linked to the YouTube channel.</li>
+<li>Review and Product structured data switch on per video once the creator adds a verdict and score, since Google expects a real rating.</li>
+<li>Open Graph and Twitter tags with the YouTube thumbnail, so shared links show a picture on WhatsApp and social apps.</li>
+<li>sitemap.xml, robots.txt, canonical links and a 404 page are generated for the live build.</li>
+<li>This preview is private and marked noindex, so it cannot rank. Ranking starts only once the site is on its own domain and submitted to Google Search Console.</li>
+</ul>
+
+<h2>Gaps and how to fill them</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Gap</th><th>Why it matters</th><th>How to fill it</th></tr></thead>
+<tbody>
+<tr><td>No written verdicts, pros and cons or specs</td><td>Google ranks text, not videos. Video-only pages are thin content.</td><td>Pull each video's transcript, draft a short review from it, and have the creator approve or edit it. Start with the 20 most watched.</td></tr>
+<tr><td>Upload dates are approximate</td><td>VideoObject needs the real upload date.</td><td>Export exact dates from YouTube Studio or the YouTube Data API into dates.json and rebuild.</td></tr>
+<tr><td>No domain or hosting</td><td>Nothing can rank until the site is public.</td><td>Pick a domain, host free on Cloudflare Pages or Netlify, add Google Search Console and submit the sitemap.</td></tr>
+<tr><td>Affiliate links not on the site</td><td>This is the main way a review site earns.</td><td>Copy the Amazon links from each video description into the buy slots; add the Amazon Associates disclosure.</td></tr>
+<tr><td>Few “best of” guides</td><td>“Best X under ₹Y” pages bring the most search traffic in India.</td><td>Write the six planned guides; the channel already has 5 to 15 videos for each.</td></tr>
+<tr><td>Same product split across many videos</td><td>Eight Cetaphil videos compete with each other in search.</td><td>Brand hubs are in place; add a summary on each and link the videos from it.</td></tr>
+<tr><td>No author or testing page</td><td>Readers and Google look for who tested it and how.</td><td>Fill the About page: bio, photo, how products are chosen and tested, contact.</td></tr>
+<tr><td>Language</td><td>Videos are in Hindi; searches come in Hindi, Hinglish and English.</td><td>Keep English pages with Hindi titles shown, or add Hindi pages later with hreflang tags.</td></tr>
+<tr><td>Only six Shorts are on the site</td><td>About 80 Shorts exist.</td><td>Six are on the home page; embed relevant Shorts on the matching review pages too.</td></tr>
+<tr><td>No email sign-up</td><td>An email list brings readers back without relying on YouTube.</td><td>Choose an email service (for example Mailchimp or Brevo), then the sign-up box goes in the slot on the home page.</td></tr>
+<tr><td>Thumbnails are copies</td><td>New or changed YouTube thumbnails will not update on their own.</td><td>Re-run the thumbnail step when a video is added, or load them straight from YouTube on the live site.</td></tr>
+<tr><td>Thin categories</td><td>Books has 2 videos; creator gear has 5.</td><td>Fold them into a broader section or grow them with new videos.</td></tr>
+<tr><td>New videos need manual updates</td><td>The site should grow with the channel.</td><td>Add new videos to videos.txt and rebuild, or later read the channel's feed automatically.</td></tr>
+</tbody></table></div>
+
+<h2>How to put it live</h2>
+<ol>
+<li>Set the real domain in build.py (SITE_URL) and run <code>python3 build.py</code>.</li>
+<li>Upload the <code>site</code> folder to Cloudflare Pages or Netlify and connect the domain.</li>
+<li>Check in YouTube Studio that embedding is allowed on the videos (it is on by default).</li>
+<li>Add the domain to Google Search Console, submit <code>/sitemap.xml</code>, and link the site from the channel's About section and video descriptions.</li>
+</ol>
+</div>
